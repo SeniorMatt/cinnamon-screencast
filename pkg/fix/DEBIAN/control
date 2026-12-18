@@ -1,0 +1,13 @@
+Package: cinnamon-screencast-fix
+Version: 1.0
+Section: x11
+Priority: optional
+Architecture: all
+Maintainer: Senior Matthew <matthew.prakhov@gmail.com>
+Depends: xdg-desktop-portal, xdg-desktop-portal-gnome, libglib2.0-bin, cinnamon (>= 6.8.7+mint27+screencast1), libmuffin0 (>= 6.8.9+mint27+screencast1)
+Homepage: https://github.com/SeniorMatt/cinnamon-screencast
+Description: Screen sharing on Cinnamon Wayland (temporary workaround)
+ Routes the screen cast and remote desktop portals to xdg-desktop-portal-gnome
+ and starts it so that OBS, browsers and other apps can share the screen in a
+ Cinnamon Wayland session. It needs the patched muffin and cinnamon packages
+ from the same repository. Remove it once Linux Mint ships the fix.

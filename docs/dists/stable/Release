@@ -1,0 +1,22 @@
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Fri, 18 Dec 2026 15:59:35 +0000
+Origin: seniormatt.github.io
+Suite: stable
+MD5Sum:
+ 87d5db4c13ed2b2bf3bd63aaf597a30f              136 Release
+ 0e92ab7771c9f954454002f408db5c4f            13904 main/binary-amd64/Packages
+ ef8889e30022ecf591e826607d74a871             4787 main/binary-amd64/Packages.gz
+SHA1:
+ d27a466aac4d04e9cc7ebb8ae7d973b2fb00ff66              136 Release
+ 6f055a21ca288820533ee1f4e1fd6467d048ed09            13904 main/binary-amd64/Packages
+ 693f5b96f65c3ba8ba04c4ed39911d3e791fb547             4787 main/binary-amd64/Packages.gz
+SHA256:
+ 83633a451b8af0b556a42bcb4351f847c0925ef45f90312c7c12d1691eb4e77f              136 Release
+ 23bcf67ba198e21a11033d49aee5174966f7d69ab83a6788984912db6a5aa612            13904 main/binary-amd64/Packages
+ 120528f2a3c47c8339549ccafd85a3ec1fada08cdb454bb2de0abe5951ec6e51             4787 main/binary-amd64/Packages.gz
+SHA512:
+ e491d77ecd98487afa0c651ad36f57e02134ca5d6675313475c6696eb3881566a66e88fd99beb3f864154e4cc96cff6744abf8bfd74b8f59b31f0bb20a999274              136 Release
+ 4931292273bd4debdfe0b901120f70e89ad0eb6188bed6d2853b30817108be5bdffd3ff07bc61203d62e017334f0ebd0e499a661cd28b1d4978d383b47896ca0            13904 main/binary-amd64/Packages
+ 09e466209e093d761e0fca06d3c02ef66f48a015730bfa9697214175119ebe6b7f69840abc107320d1c51fdda5489c9f41e1cb80954968b336c5545e299d0220             4787 main/binary-amd64/Packages.gz

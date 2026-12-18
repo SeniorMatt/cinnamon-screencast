@@ -1,0 +1,6 @@
+#!/bin/sh
+# xdg-desktop-portal-gnome only offers screen casting when it sees
+# XDG_SESSION_TYPE=wayland. Cinnamon does not put that in the portal
+# service environment, so without it OBS finds no capture source.
+[ -n "$WAYLAND_DISPLAY" ] && export XDG_SESSION_TYPE=wayland
+exec /usr/libexec/xdg-desktop-portal-gnome "$@"

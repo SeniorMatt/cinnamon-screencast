@@ -1,0 +1,228 @@
+Package: cinnamon-common
+Architecture: all
+Version: 6.8.7+mint27+screencast1
+Priority: optional
+Section: x11
+Source: cinnamon
+Maintainer: Linux Mint <root@linuxmint.com>
+Installed-Size: 9692
+Depends: gettext, gir1.2-cinnamondesktop-3.0 (>= 6.7), gir1.2-meta-muffin-0.0 (>= 6.7), gir1.2-timezonemap-1.0, python3-xapp, xdg-utils, dconf-gsettings-backend | gsettings-backend, python3:any
+Filename: pool/main/cinnamon-common_6.8.7+mint27+screencast1_all.deb
+Size: 1609608
+MD5sum: 3570f25ff8cddd4638a6c2aae1739787
+SHA1: 63d10ea958b26f7bef135a902adb91f4c700d85f
+SHA256: bad8741edb7d5c1af83e577273f6e63fec420fb4b19091bc83b62e993e53f345
+SHA512: e8b32f3809333afd4b6e3c77f1fb52ffe4f60396a91cb6a0e803f765b86495832f1fd2f6695fb01b5113f8d9d5f3e22bd3f4d225f2568edeebe599bb693af56b
+Homepage: https://github.com/linuxmint/cinnamon
+Description: Cinnamon desktop (Common data files)
+ Cinnamon is a modern Linux desktop which provides advanced innovative
+ features and a traditional user experience. It's easy to use, powerful
+ and flexible.
+ .
+ This package contains the architecture independent files needed by Cinnamon
+
+Package: cinnamon-doc
+Architecture: all
+Version: 6.8.7+mint27+screencast1
+Multi-Arch: foreign
+Priority: optional
+Section: doc
+Source: cinnamon
+Maintainer: Linux Mint <root@linuxmint.com>
+Installed-Size: 2554
+Filename: pool/main/cinnamon-doc_6.8.7+mint27+screencast1_all.deb
+Size: 224706
+MD5sum: ee153f0e4c94e006154e8284904ba12a
+SHA1: c65a3c0c0a3be9cce4ac0fbd191a3318df4e0562
+SHA256: 6f3b4b7715bf60de88f3fbe869b0daf9db68dc124a7fc7c95810471bb056dc77
+SHA512: 5210e67fe35a5d7a5210a67b272c15f906f37edec5865a6bc71a8371329dfb924b9e21dd9b86be706b436c34cd2726311fde93d6279ebdb029ff23473c1e661f
+Homepage: https://github.com/linuxmint/cinnamon
+Description: Cinnamon documentation
+ Cinnamon is a modern Linux desktop which provides advanced innovative
+ features and a traditional user experience. It's easy to use, powerful
+ and flexible.
+ .
+ This package contains the code documentation for various Cinnamon components.
+
+Package: cinnamon-screencast-fix
+Architecture: all
+Version: 1.0
+Priority: optional
+Section: x11
+Maintainer: Senior Matthew <matthew.prakhov@gmail.com>
+Depends: xdg-desktop-portal, xdg-desktop-portal-gnome, libglib2.0-bin, cinnamon (>= 6.8.7+mint27+screencast1), libmuffin0 (>= 6.8.9+mint27+screencast1)
+Filename: pool/main/cinnamon-screencast-fix_1.0_all.deb
+Size: 2172
+MD5sum: 5b86817c06cee6242666e0f6283df81b
+SHA1: 869f77f45be0fa33527341211c7b2e21f71d04c2
+SHA256: 6ef3b36a1ddfe3f7b058d4b00d7912abfdb4873f9182349c2590ac32576d5d5c
+SHA512: 09f7cdee212d976b081c01a794afbb090724ff8a742581b4dfdb4219747f2d49aeb13c0984c9c345fc400ea56486a7e8e4a692c3f631d14e6e63062a44561c71
+Homepage: https://github.com/SeniorMatt/cinnamon-screencast
+Description: Screen sharing on Cinnamon Wayland (temporary workaround)
+ Routes the screen cast and remote desktop portals to xdg-desktop-portal-gnome
+ and starts it so that OBS, browsers and other apps can share the screen in a
+ Cinnamon Wayland session. It needs the patched muffin and cinnamon packages
+ from the same repository. Remove it once Linux Mint ships the fix.
+
+Package: cinnamon-screencast-repo
+Architecture: all
+Version: 1.0
+Priority: optional
+Section: admin
+Maintainer: Senior Matthew <matthew.prakhov@gmail.com>
+Filename: pool/main/cinnamon-screencast-repo_1.0_all.deb
+Size: 1472
+MD5sum: 94bc2a9123cd2250869a5c46b7a5830b
+SHA1: fa893d5d6a592177676da758443b676f1106c645
+SHA256: eaa1058d621541bd3250ba0398924f338c42f400e9d18d521b57098ab2e63e34
+SHA512: d2f1e1e8724cf9b1f8fe36e3279006a9e7c26f5df2aa6e43762b2216e0045c7d8aecaf10ced7a6dfb2efa6f7aeb7ca1e160815989717a6f51fcc6ee2ed8e6c6f
+Homepage: https://github.com/SeniorMatt/cinnamon-screencast
+Description: apt source for the Cinnamon screen sharing workaround
+ Adds the cinnamon-screencast apt repository with its signing key.
+ Purge this package to remove the source again.
+
+Package: cinnamon
+Architecture: amd64
+Version: 6.8.7+mint27+screencast1
+Priority: optional
+Section: x11
+Maintainer: Linux Mint <root@linuxmint.com>
+Installed-Size: 1863
+Provides: notification-daemon, polkit-1-auth-agent, x-window-manager
+Depends: adwaita-icon-theme, cinnamon-common, cinnamon-control-center, cinnamon-desktop-data (>= 6.7), cinnamon-l10n, cinnamon-session, cinnamon-settings-daemon (>= 6.7), cjs (>= 4.8), cups-pk-helper, gir1.2-accountsservice-1.0, gir1.2-cinnamondesktop-3.0 (>= 6.7), gir1.2-cmenu-3.0 (>= 4.8), gir1.2-cvc-1.0, gir1.2-gcr-3, gir1.2-gdkpixbuf-2.0, gir1.2-graphene-1.0, gir1.2-gsound-1.0, gir1.2-gtkclutter-1.0, gir1.2-ibus-1.0, gir1.2-ical-3.0, gir1.2-keybinder-3.0, gir1.2-meta-muffin-0.0 (>= 6.7), gir1.2-nm-1.0, gir1.2-nma-1.0, gir1.2-notify-0.7, gir1.2-polkit-1.0, gir1.2-soup-3.0, gir1.2-upowerglib-1.0, gir1.2-xapp-1.0 (>= 1.9.0), gsettings-desktop-schemas (>= 0.1.7), iso-flag-png, inxi, libcanberra-pulse, libcinnamon-desktop4 (>= 6.7), libcinnamon-menu-3-0 (>= 4.8.3), libcjs0 (>= 4.8), libglib2.0-bin, libmuffin0 (>= 6.8.0), mate-panel | gnome-panel | tint2, mesa-utils, metacity, nemo, network-manager-applet, nm-connection-editor, policykit-1-gnome | mate-polkit, python3, python3-babel, python3-distro, python3-gi, python3-gi-cairo, python3-pam | python3-pampy, python3-pexpect, python3-pil, python3-requests, python3-setproctitle, python3-tinycss2, python3-xkbcommon, streamer, wget, xapps-common (>= 2.5.0), xapp-symbolic-icons (>= 1.0.7), xdg-desktop-portal-gtk, xdg-desktop-portal-xapp, dconf-gsettings-backend | gsettings-backend, libatk-bridge2.0-0t64 (>= 2.5.3), libatk1.0-0t64 (>= 1.12.4), libatspi2.0-0t64 (>= 2.9.90), libc6 (>= 2.38), libcairo2 (>= 1.14.0), libgcr-base-3-1 (>= 3.8.0), libgdk-pixbuf-2.0-0 (>= 2.22.0), libgirepository-2.0-0 (>= 2.85.1), libgles2, libglib2.0-0t64 (>= 2.83.0), libgstreamer1.0-0 (>= 1.4.0), libgtk-3-0t64 (>= 3.21.4), libgtk-4-1 (>= 4.18), libgtk4-layer-shell0 (>= 1.0.2), libnm0 (>= 1.6), libpam0g (>= 0.99.7.1), libpango-1.0-0 (>= 1.37.5), libpolkit-agent-1-0 (>= 0.100), libpolkit-gobject-1-0 (>= 0.94), libsecret-1-0 (>= 0.7), libx11-6, libxapp1 (>= 2.6.0), libxcomposite1 (>= 1:0.4.6), libxdo3 (>= 1:3.20130104.1), libxext6, libxfixes3
+Recommends: clockenstein-daemon, velocitty | gnome-terminal | x-terminal-emulator, gnome-themes-extra, touchegg, ibus, libpam-gnome-keyring
+Suggests: cinnamon-doc
+Breaks: cinnamon-screensaver (<< 6.7), cinnamon-settings-daemon (<< 6.7)
+Replaces: cinnamon-screensaver (<< 6.7)
+Filename: pool/main/cinnamon_6.8.7+mint27+screencast1_amd64.deb
+Size: 542918
+MD5sum: 436b2a13baa7b8e43385a6aaf1315824
+SHA1: 4b0ecdc6b0fa990268adad392c5071e0c69c748b
+SHA256: ea76d5b6cf56e158cd5da53edfc0593676f11016b77b4a730f460aa8176f034a
+SHA512: 37dc1f1470c54ae88d2f435a2e7a0a9c77d5b8fdf55b156ab33a0d4a136a6378ce04bff12340b0517c8488d7f6ba766dd6c8af03dc6ad812c3dfd231d7b74b27
+Homepage: https://github.com/linuxmint/cinnamon
+Description: Modern Linux desktop
+ Cinnamon is a modern Linux desktop which provides advanced innovative
+ features and a traditional user experience. It's easy to use, powerful
+ and flexible.
+
+Package: gir1.2-meta-muffin-0.0
+Architecture: amd64
+Version: 6.8.9+mint27+screencast1
+Multi-Arch: same
+Priority: optional
+Section: introspection
+Source: muffin
+Maintainer: Linux Mint <root@linuxmint.com>
+Installed-Size: 536
+Depends: libmuffin0 (= 6.8.9+mint27+screencast1), gir1.2-atk-1.0, gir1.2-cairo-1.0, gir1.2-cdesktopenums-3.0, gir1.2-gdk-3.0 (>= 3.19.8), gir1.2-gl-1.0, gir1.2-gobject-2.0, gir1.2-graphene-1.0 (>= 1.9.3), gir1.2-gtk-3.0 (>= 3.19.8), gir1.2-json-1.0 (>= 0.13.2-1~), gir1.2-pango-1.0 (>= 1.2.0), gir1.2-pangocairo-1.0 (>= 1.2.0), gir1.2-xfixes-4.0, gir1.2-xlib-2.0
+Filename: pool/main/gir1.2-meta-muffin-0.0_6.8.9+mint27+screencast1_amd64.deb
+Size: 143330
+MD5sum: 177760efe6ae75818704818bb724687c
+SHA1: d76c93e940553b41de59abe1a2062f79cfa5483e
+SHA256: 20cc2f42c7f6aa43ba895a4592056632c7a16df264f553175fb6364d6f9f24e9
+SHA512: 38cddafced5643ac7793870791da58e8a1023dc9f5baf6980ee5415362a7c04f9f6523254bab17a73738fdc7e5049c5c53dce3eb5f6863f085439c4ae27b5634
+Homepage: https://github.com/linuxmint/muffin
+Description: GObject introspection data for Muffin
+ Muffin is a window manager performing compositing as well based on
+ GTK+ and Clutter and used in Cinnamon desktop environment.
+ .
+ This package contains the GObject introspection data which may be
+ used to generate dynamic bindings.
+
+Package: libmuffin-dev
+Architecture: amd64
+Version: 6.8.9+mint27+screencast1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: muffin
+Maintainer: Linux Mint <root@linuxmint.com>
+Installed-Size: 6820
+Depends: gir1.2-meta-muffin-0.0 (= 6.8.9+mint27+screencast1), libatk1.0-dev, libcairo2-dev, libcinnamon-desktop-dev (>= 5.4), libdrm-dev, libegl1-mesa-dev, libgdk-pixbuf-2.0-dev, libglib2.0-dev (>= 2.76.0), libglvnd-dev, libgraphene-1.0-dev (>= 1.9.3), libgtk-3-dev, libinput-dev (>= 1.19.0), libjson-glib-dev, libmuffin0 (= 6.8.9+mint27+screencast1), libpango1.0-dev, libudev-dev, libwayland-dev, libx11-dev, libxcomposite-dev, libxdamage-dev, libxext-dev, libxfixes-dev, libxi-dev, libxrandr-dev
+Breaks: libmuffin0 (<< 5.3)
+Replaces: libmuffin0 (<< 5.3)
+Filename: pool/main/libmuffin-dev_6.8.9+mint27+screencast1_amd64.deb
+Size: 526684
+MD5sum: dd50872f43980c6e5f6a6ab73e16e0ec
+SHA1: f7163ffdfc4402b7f5477af4e0e895baf52a26b3
+SHA256: f0061a843aa003ab6afda82f8ac21b1c0bfd7b81adb6b906bf2711bc5571e3b3
+SHA512: a42082cc3fef66b8a2eeb212810ebf241c1eb809e3ddd364dbe43e24359505db280ef2e53c77486aa39b438a18dee8563751804129e9e4fe211ed8f5b3d341c1
+Homepage: https://github.com/linuxmint/muffin
+Description: window and compositing manager (development files)
+ Muffin is a window manager performing compositing as well based on
+ GTK+ and Clutter and used in Cinnamon desktop environment.
+ .
+ This package contains the development files.
+
+Package: libmuffin0
+Architecture: amd64
+Version: 6.8.9+mint27+screencast1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: muffin
+Maintainer: Linux Mint <root@linuxmint.com>
+Installed-Size: 3880
+Depends: adwaita-icon-theme, muffin-common (>= 6.8.9+mint27+screencast1), libatk1.0-0t64 (>= 2.2.0), libc6 (>= 2.43), libcairo-gobject2 (>= 1.12.16), libcairo2 (>= 1.14.0), libcanberra0 (>= 0.2), libcinnamon-desktop4 (>= 2.0.4), libdrm2 (>= 2.4.83), libegl1, libfontconfig1 (>= 2.12.6), libfribidi0 (>= 1.0.0), libgbm1 (>= 17.1.0~rc2), libgdk-pixbuf-2.0-0 (>= 2.22.0), libgl1, libglib2.0-0t64 (>= 2.83.0), libgraphene-1.0-0 (>= 1.9.4), libgtk-3-0t64 (>= 3.19.12), libgudev-1.0-0 (>= 232), libice6 (>= 1:1.0.0), libinput10 (>= 1.19.0), libjson-glib-1.0-0 (>= 1.5.2), libpango-1.0-0 (>= 1.37.5), libpangocairo-1.0-0 (>= 1.18.0), libpangoft2-1.0-0 (>= 1.14.0), libpipewire-0.3-0t64 (>= 0.3.1), libsm6 (>= 2:1.2.6), libstartup-notification0 (>= 0.11), libsystemd0 (>= 213), libudev1 (>= 183), libwacom9 (>= 2.0.0), libwayland-server0 (>= 1.23.0), libx11-6 (>= 2:1.2.99.901), libx11-xcb1, libxau6 (>= 1:1.0.11), libxcb-randr0 (>= 1.12), libxcb-res0 (>= 1.10), libxcb1, libxcomposite1 (>= 1:0.4.6), libxcursor1 (>> 1.1.2), libxdamage1 (>= 1:1.1), libxext6 (>= 2:1.3.0), libxfixes3 (>= 1:5.0), libxi6 (>= 2:1.6.99.1), libxinerama1 (>= 2:1.1.4), libxkbcommon-x11-0 (>= 0.5.0), libxkbcommon0 (>= 0.5.0), libxkbfile1 (>= 1:1.1.0), libxrandr2 (>= 2:1.5.0), libxtst6 (>= 2:1.2.5)
+Recommends: libdecor-0-plugin-1-gtk
+Replaces: muffin-doc
+Filename: pool/main/libmuffin0_6.8.9+mint27+screencast1_amd64.deb
+Size: 1321256
+MD5sum: dcde83f04898acb920bc9e5008a600d8
+SHA1: 7ddc20179f68c86b5d0570728a9b67d7f1e37f91
+SHA256: 4a3a6721e81c6c48969e727934e6a0b8a65d7a01f45897c199cd02cf3fb8fc43
+SHA512: 670a6d94f0b98a4a29d3b2ea4cd16a0a8860524d67eae750e2151f687a22eaa88fa5f6e803402632c14d0fb459df2bcaad33b9d17256cf8fbe91a3eb43f72d5d
+Homepage: https://github.com/linuxmint/muffin
+Description: window and compositing manager (shared library)
+ Muffin is a window manager performing compositing as well based on
+ GTK+ and Clutter and used in Cinnamon desktop environment.
+ .
+ This package contains the shared library.
+
+Package: muffin-common
+Architecture: all
+Version: 6.8.9+mint27+screencast1
+Multi-Arch: foreign
+Priority: optional
+Section: misc
+Source: muffin
+Maintainer: Linux Mint <root@linuxmint.com>
+Installed-Size: 3548
+Depends: dconf-gsettings-backend | gsettings-backend
+Filename: pool/main/muffin-common_6.8.9+mint27+screencast1_all.deb
+Size: 487480
+MD5sum: 67c1f47d9dc9248e7b83685aee817fa2
+SHA1: 8dbecfcd0559c1595f840f1829fcc0486f562903
+SHA256: 3c20da5d86ece149c87d3021812d32004fda7bf623a5e350b6ae2911bc18e709
+SHA512: acdfcfe94a5570d2289d7d1ef154ca5f1055c1f5f44809c5293d5c2aa7df94e3b9b123bf0652879a3d28af644e3fe952eebbd3623b3e69f8b69885784e4aec1c
+Homepage: https://github.com/linuxmint/muffin
+Description: window and compositing manager (data files)
+ Muffin is a window manager performing compositing as well based on
+ GTK+ and Clutter and used in Cinnamon desktop environment.
+ .
+ This package contains the shared files.
+
+Package: muffin
+Architecture: amd64
+Version: 6.8.9+mint27+screencast1
+Priority: optional
+Section: x11
+Maintainer: Linux Mint <root@linuxmint.com>
+Installed-Size: 286
+Provides: x-window-manager
+Depends: adwaita-icon-theme, muffin-common (>= 6.8.9+mint27+screencast1), python3-gi, xenity, libc6 (>= 2.34), libgles2, libglib2.0-0t64 (>= 2.83.0), libmuffin0 (>= 5.3.0), libwayland-client0 (>= 1.22)
+Suggests: xdg-user-dirs
+Filename: pool/main/muffin_6.8.9+mint27+screencast1_amd64.deb
+Size: 133170
+MD5sum: fb2c9024d62f741abe6a2a918bb809e9
+SHA1: 03462f090ed21c28ffa4b3f33cf497e273961cd3
+SHA256: 4b640c1acea8e9efdd10f6fbf2f106299f37a4967e8e409986c1e9d123eaa3c3
+SHA512: 3f45661825f552e63f7979bf190e6648da3c4eced1dace88550e62feb5ea21467ee23fb20de7393ffe0bfb81a4e957d63e6758c6bb27d01376175a35e7d529fd
+Homepage: https://github.com/linuxmint/muffin
+Description: window and compositing manager
+ Muffin is a window manager performing compositing as well based on
+ GTK+ and Clutter and used in Cinnamon desktop environment.
+ .
+ This package contains the core binaries.
+

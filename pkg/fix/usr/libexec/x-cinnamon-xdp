@@ -1,0 +1,17 @@
+#!/bin/sh
+# Start the gnome portal backend first and wait until it offers screen
+# casting. xdg-desktop-portal reads that once at start; if the backend is
+# still starting, it sees "no sources" and OBS hides Screen Capture.
+if [ -n "$WAYLAND_DISPLAY" ] &&
+   gdbus call --session -d org.freedesktop.DBus -o /org/freedesktop/DBus \
+        -m org.freedesktop.DBus.NameHasOwner org.gnome.Mutter.ScreenCast 2>/dev/null | grep -q true; then
+    n=0
+    while [ $n -lt 50 ]; do
+        gdbus call --session -d org.freedesktop.impl.portal.desktop.gnome \
+            -o /org/freedesktop/portal/desktop -m org.freedesktop.DBus.Properties.Get \
+            org.freedesktop.impl.portal.ScreenCast AvailableSourceTypes 2>/dev/null | grep -q uint32 && break
+        n=$((n + 1))
+        sleep 0.2
+    done
+fi
+exec /usr/libexec/xdg-desktop-portal "$@"

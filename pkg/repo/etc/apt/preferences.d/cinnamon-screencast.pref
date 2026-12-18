@@ -1,0 +1,5 @@
+# Same priority as the Linux Mint repository, so the higher version wins
+# and an official Mint update replaces the patched packages.
+Package: *
+Pin: origin "seniormatt.github.io"
+Pin-Priority: 700

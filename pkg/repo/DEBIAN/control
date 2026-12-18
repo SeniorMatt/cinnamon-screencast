@@ -1,0 +1,10 @@
+Package: cinnamon-screencast-repo
+Version: 1.0
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: Senior Matthew <matthew.prakhov@gmail.com>
+Homepage: https://github.com/SeniorMatt/cinnamon-screencast
+Description: apt source for the Cinnamon screen sharing workaround
+ Adds the cinnamon-screencast apt repository with its signing key.
+ Purge this package to remove the source again.

@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://seniormatt.github.io/cinnamon-screencast
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/cinnamon-screencast.gpg
