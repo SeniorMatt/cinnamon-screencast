@@ -11,6 +11,10 @@ screen or a window. This package adds the missing pieces:
 - `cinnamon-screencast-fix`, which sends the screen cast portal to
   `xdg-desktop-portal-gnome` and starts it the way Cinnamon needs
 
+![OBS recording the screen with Screen Capture (PipeWire)](screenshots/obs.png)
+
+![The Share Screen dialog](screenshots/share-dialog.png)
+
 This is a temporary workaround until the fix is in Linux Mint itself.
 The patched packages are stock Mint 27 (muffin 6.8.9, cinnamon 6.8.7) with
 only the screencast patches added, versioned `+screencast1`.
