@@ -19,7 +19,7 @@ only the screencast patches added, versioned `+screencast1`.
 
 ```
 wget -O /tmp/csr.deb https://seniormatt.github.io/cinnamon-screencast/cinnamon-screencast-repo.deb
-sudo apt install /tmp/csr.deb && sudo apt update && sudo apt install cinnamon-screencast-fix
+sudo apt install /tmp/csr.deb && sudo apt update && sudo apt install --no-install-recommends cinnamon-screencast-fix
 ```
 
 Then log out and back in (Cinnamon on Wayland).
@@ -31,7 +31,7 @@ patched ones by itself. The plain .deb files are also on the
 ## Check
 
 ```
-./screencast-check.sh
+wget -qO- https://raw.githubusercontent.com/SeniorMatt/cinnamon-screencast/main/screencast-check.sh | bash
 ```
 
 It only reads things and prints a report: who owns the D-Bus names, which
@@ -41,14 +41,22 @@ OBS > Sources > Screen Capture (PipeWire), or share your screen in a browser.
 ## Remove
 
 ```
-sudo apt purge cinnamon-screencast-fix cinnamon-screencast-repo
-sudo apt update
-sudo apt install --allow-downgrades muffin=6.8.9+mint27 libmuffin0=6.8.9+mint27 gir1.2-meta-muffin-0.0=6.8.9+mint27 muffin-common=6.8.9+mint27 cinnamon=6.8.7+mint27 cinnamon-common=6.8.7+mint27
-sudo apt autoremove --purge
+wget -qO- https://raw.githubusercontent.com/SeniorMatt/cinnamon-screencast/main/remove.sh | sh
 ```
 
-Or run `./remove.sh`, which does the same for every package it finds at a
-`+screencast` version. Log out and back in afterwards.
+It removes the fix and the repository, puts the stock Mint muffin and
+cinnamon back, and drops the portal packages that came in with it
+(`xdg-desktop-portal-gnome` and what it pulled in), unless you installed
+them yourself. Log out and back in afterwards.
+
+By hand:
+
+```
+sudo apt purge cinnamon-screencast-fix cinnamon-screencast-repo xdg-desktop-portal-gnome
+sudo apt update
+sudo apt install --allow-downgrades muffin=6.8.9+mint27 muffin-common=6.8.9+mint27 libmuffin0=6.8.9+mint27 gir1.2-meta-muffin-0.0=6.8.9+mint27 cinnamon=6.8.7+mint27 cinnamon-common=6.8.7+mint27
+sudo apt autoremove --purge
+```
 
 ## License
 

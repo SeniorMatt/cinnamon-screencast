@@ -3,7 +3,10 @@
 set -e
 [ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
 
-apt-get purge -y cinnamon-screencast-fix cinnamon-screencast-repo
+# The portal backend came in as a dependency; if you did not install it yourself it goes too.
+extra=
+apt-mark showauto | grep -qx xdg-desktop-portal-gnome && extra=xdg-desktop-portal-gnome
+apt-get purge -y cinnamon-screencast-fix cinnamon-screencast-repo $extra
 apt-get update
 
 # Every package still at one of our versions goes back to the newest other version.
