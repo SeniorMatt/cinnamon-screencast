@@ -17,7 +17,8 @@ screen or a window. This package adds the missing pieces:
 
 This is a temporary workaround until the fix is in Linux Mint itself.
 The patched packages are stock Mint 27 (muffin 6.8.9, cinnamon 6.8.7) with
-only the screencast patches added, versioned `+screencast1`.
+only the screencast patches added, versioned `+screencastN`. The patches are in
+[patches](patches), the stock source packages are on the releases page.
 
 ## Install
 

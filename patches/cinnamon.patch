@@ -1,0 +1,161 @@
+--- a/debian/changelog	2026-12-14 18:51:03.000000000 +0500
++++ b/debian/changelog	2026-12-18 20:56:10.852927785 +0500
+@@ -1,3 +1,9 @@
++cinnamon (6.8.7+mint27+screencast1) adrien; urgency=medium
++
++  * Add org.gnome.Shell.Introspect for screen sharing.
++
++ -- local <local@localhost>  Fri, 18 Dec 2026 15:56:10 +0000
++
+ cinnamon (6.8.7+mint27) adrien; urgency=medium
+ 
+   [ Michael Webster ]
+--- a/js/ui/main.js	2026-12-14 18:51:03.000000000 +0500
++++ b/js/ui/main.js	2026-12-18 20:52:52.078706532 +0500
+@@ -120,6 +120,7 @@
+ const CinnamonDBus = imports.ui.cinnamonDBus;
+ const CinnamonMountOperation = imports.ui.cinnamonMountOperation;
+ const Screenshot = imports.ui.screenshot;
++const ShellIntrospect = imports.ui.shellIntrospect;
+ const ScreensaverController = imports.ui.screensaver.controller;
+ const ThemeManager = imports.ui.themeManager;
+ const Magnifier = imports.ui.magnifier;
+@@ -175,6 +176,7 @@
+ var automountManager = null;
+ var autorunManager = null;
+ var screenshotService = null;
++var shellIntrospect = null;
+ var modalCount = 0;
+ var modalActorFocusStack = [];
+ var uiGroup = null;
+@@ -370,6 +372,7 @@
+     backgroundManager.hideBackground();
+ 
+     screenshotService = new Screenshot.ScreenshotService();
++    shellIntrospect = new ShellIntrospect.ShellIntrospect();
+ 
+     // Ensure CinnamonWindowTracker and CinnamonAppUsage are initialized; this will
+     // also initialize CinnamonAppSystem first.  CinnamonAppSystem
+--- a/js/ui/shellIntrospect.js	1970-01-01 06:00:00.000000000 +0600
++++ b/js/ui/shellIntrospect.js	2026-12-18 20:52:52.078752513 +0500
+@@ -0,0 +1,120 @@
++// -*- mode: js; js-indent-level: 4; indent-tabs-mode: nil -*-
++
++const Cinnamon = imports.gi.Cinnamon;
++const Gio = imports.gi.Gio;
++const GLib = imports.gi.GLib;
++const Meta = imports.gi.Meta;
++
++const ShellIntrospectIface =
++    '<node> \
++        <interface name="org.gnome.Shell.Introspect"> \
++            <signal name="RunningApplicationsChanged" /> \
++            <signal name="WindowsChanged" /> \
++            <method name="GetRunningApplications"> \
++                <arg name="apps" direction="out" type="a{sa{sv}}" /> \
++            </method> \
++            <method name="GetWindows"> \
++                <arg name="windows" direction="out" type="a{ta{sv}}" /> \
++            </method> \
++            <property name="AnimationsEnabled" type="b" access="read" /> \
++            <property name="ScreenSize" type="(ii)" access="read" /> \
++            <property name="version" type="u" access="read" /> \
++        </interface> \
++    </node>';
++
++/**
++ * ShellIntrospect:
++ *
++ * The window list of org.gnome.Shell.Introspect, which GNOME's screen
++ * cast portal (xdg-desktop-portal-gnome) uses to offer windows for sharing.
++ * The window ID is Muffin's window ID, the one the ScreenCast
++ * RecordWindow call takes.
++ */
++var ShellIntrospect = class ShellIntrospect {
++    constructor() {
++        this._tracker = Cinnamon.WindowTracker.get_default();
++        this._changedId = 0;
++        this._windowSignals = new Map();
++
++        this._dbusImpl = Gio.DBusExportedObject.wrapJSObject(ShellIntrospectIface, this);
++        this._dbusImpl.export(Gio.DBus.session, '/org/gnome/Shell/Introspect');
++        Gio.DBus.session.own_name('org.gnome.Shell.Introspect', Gio.BusNameOwnerFlags.REPLACE, null, null);
++
++        global.display.connect('window-created', (d, w) => this._watch(w));
++        global.display.connect('notify::focus-window', () => this._queueChanged());
++        global.get_window_actors().forEach(a => this._watch(a.meta_window));
++    }
++
++    _watch(window) {
++        if (!this._eligible(window) || this._windowSignals.has(window))
++            return;
++
++        let ids = ['notify::title', 'notify::minimized', 'size-changed'].map(
++            s => window.connect(s, () => this._queueChanged()));
++        ids.push(window.connect('unmanaged', () => {
++            this._windowSignals.delete(window);
++            this._queueChanged();
++        }));
++        this._windowSignals.set(window, ids);
++        this._queueChanged();
++    }
++
++    // One WindowsChanged per burst of changes, like gnome-shell does.
++    _queueChanged() {
++        if (this._changedId)
++            return;
++        this._changedId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
++            this._changedId = 0;
++            this._dbusImpl.emit_signal('WindowsChanged', null);
++            return GLib.SOURCE_REMOVE;
++        });
++    }
++
++    _eligible(window) {
++        return !window.is_override_redirect() && !window.skip_taskbar;
++    }
++
++    GetRunningApplications() {
++        return {};
++    }
++
++    GetWindows() {
++        let windows = {};
++        let focus = global.display.focus_window;
++
++        for (let actor of global.get_window_actors()) {
++            let window = actor.meta_window;
++            if (!this._eligible(window))
++                continue;
++
++            let app = this._tracker.get_window_app(window);
++            let rect = window.get_frame_rect();
++            windows[window.get_id()] = {
++                'title': GLib.Variant.new_string(window.get_title() || ''),
++                'app-id': GLib.Variant.new_string(app ? app.get_id() : ''),
++                'wm-class': GLib.Variant.new_string(window.get_wm_class() || ''),
++                'client-type': GLib.Variant.new_uint32(
++                    window.get_client_type() == Meta.WindowClientType.WAYLAND ? 0 : 1),
++                'is-hidden': GLib.Variant.new_boolean(window.minimized),
++                'has-focus': GLib.Variant.new_boolean(window == focus),
++                'width': GLib.Variant.new_uint32(rect.width),
++                'height': GLib.Variant.new_uint32(rect.height),
++            };
++        }
++
++        return windows;
++    }
++
++    get AnimationsEnabled() {
++        return global.settings.get_boolean('desktop-effects');
++    }
++
++    get ScreenSize() {
++        let [w, h] = global.display.get_size();
++        return [w, h];
++    }
++
++    get version() {
++        return 3;
++    }
++};
