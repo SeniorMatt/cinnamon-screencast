@@ -246,10 +246,24 @@ index 545a7da..7a1b8e0 100644
  struct _MetaScreenCastSession
  {
 diff --git a/src/backends/meta-screen-cast-stream-src.c b/src/backends/meta-screen-cast-stream-src.c
-index 943fb41..3e0965a 100644
+index 943fb41..2492861 100644
 --- a/src/backends/meta-screen-cast-stream-src.c
 +++ b/src/backends/meta-screen-cast-stream-src.c
-@@ -702,7 +702,10 @@ on_stream_param_changed (void                 *data,
+@@ -666,6 +666,13 @@ on_stream_state_changed (void                 *data,
+     }
+ }
+ 
++/* Leave DMA-BUF available by default. Some capture clients need MemFd. */
++static gboolean
++force_screencast_memfd (void)
++{
++  return g_strcmp0 (g_getenv ("MUFFIN_SCREEN_CAST_FORCE_MEMFD"), "1") == 0;
++}
++
+ static void
+ on_stream_param_changed (void                 *data,
+                          uint32_t              id,
+@@ -702,7 +709,11 @@ on_stream_param_changed (void                 *data,
      SPA_PARAM_BUFFERS_blocks, SPA_POD_Int (1),
      SPA_PARAM_BUFFERS_size, SPA_POD_Int (size),
      SPA_PARAM_BUFFERS_stride, SPA_POD_Int (stride),
@@ -257,11 +271,12 @@ index 943fb41..3e0965a 100644
 +    SPA_PARAM_BUFFERS_align, SPA_POD_Int (16),
 +    SPA_PARAM_BUFFERS_dataType,
 +    SPA_POD_CHOICE_FLAGS_Int ((1 << SPA_DATA_MemFd) |
-+                              (1 << SPA_DATA_DmaBuf)));
++                              (!force_screencast_memfd ()
++                               ? (1 << SPA_DATA_DmaBuf) : 0)));
  
    params[1] = spa_pod_builder_add_object (
      &pod_builder,
-@@ -730,7 +733,7 @@ on_stream_add_buffer (void             *data,
+@@ -730,7 +741,7 @@ on_stream_add_buffer (void             *data,
      clutter_backend_get_cogl_context (clutter_get_default_backend ());
    CoglRenderer *renderer = cogl_context_get_renderer (context);
    g_autoptr (GError) error = NULL;
@@ -270,7 +285,7 @@ index 943fb41..3e0965a 100644
    struct spa_buffer *spa_buffer = buffer->buffer;
    struct spa_data *spa_data = spa_buffer->datas;
    const int bpp = 4;
-@@ -741,13 +744,17 @@ on_stream_add_buffer (void             *data,
+@@ -741,13 +752,18 @@ on_stream_add_buffer (void             *data,
    spa_data[0].mapoffset = 0;
    spa_data[0].maxsize = stride * priv->video_format.size.height;
  
@@ -279,7 +294,8 @@ index 943fb41..3e0965a 100644
 -                                                priv->stream_height,
 -                                                &error);
 +  /* The type is a mask of what the consumer accepts until it's set here */
-+  if (spa_data[0].type & (1 << SPA_DATA_DmaBuf))
++  if (!force_screencast_memfd () &&
++      (spa_data[0].type & (1 << SPA_DATA_DmaBuf)))
 +    {
 +      dmabuf_handle = cogl_renderer_create_dma_buf (renderer,
 +                                                    priv->stream_width,
@@ -294,7 +310,7 @@ index 943fb41..3e0965a 100644
  
    if (dmabuf_handle)
      {
-@@ -764,7 +771,7 @@ on_stream_add_buffer (void             *data,
+@@ -764,7 +780,7 @@ on_stream_add_buffer (void             *data,
      {
        unsigned int seals;
  
@@ -303,6 +319,37 @@ index 943fb41..3e0965a 100644
        spa_data[0].type = SPA_DATA_MemFd;
        spa_data[0].flags = SPA_DATA_FLAG_READWRITE;
        spa_data[0].fd = memfd_create ("muffin-screen-cast-memfd",
+diff --git a/src/backends/meta-screen-cast-monitor-stream-src.c b/src/backends/meta-screen-cast-monitor-stream-src.c
+index c4e5755..2ddfc25 100644
+--- a/src/backends/meta-screen-cast-monitor-stream-src.c
++++ b/src/backends/meta-screen-cast-monitor-stream-src.c
+@@ -375,13 +375,23 @@ meta_screen_cast_monitor_stream_src_record_to_buffer (MetaScreenCastStreamSrc  *
+   ClutterStage *stage;
+   MetaMonitor *monitor;
+   MetaLogicalMonitor *logical_monitor;
++  float scale;
++  int width, height;
++  float frame_rate;
+ 
+   stage = get_stage (monitor_src);
+   monitor = get_monitor (monitor_src);
+   logical_monitor = meta_monitor_get_logical_monitor (monitor);
+-  clutter_stage_capture_into (stage, FALSE, &logical_monitor->rect, data);
+-
+-  return TRUE;
++  scale = meta_is_stage_views_scaled () ? logical_monitor->scale : 1.0f;
++  meta_screen_cast_monitor_stream_src_get_specs (src, &width, &height,
++                                                &frame_rate);
++
++  /* Match the BGRx row stride negotiated with PipeWire, in physical pixels. */
++  return clutter_stage_paint_to_buffer (stage, &logical_monitor->rect, scale,
++                                       data, width * 4,
++                                       CLUTTER_CAIRO_FORMAT_ARGB32,
++                                       CLUTTER_PAINT_FLAG_NO_CURSORS,
++                                       error);
+ }
+ 
+ static gboolean
 diff --git a/src/backends/meta-screen-cast-stream.c b/src/backends/meta-screen-cast-stream.c
 index 2781ad6..e7bc7f2 100644
 --- a/src/backends/meta-screen-cast-stream.c
