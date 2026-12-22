@@ -33,6 +33,19 @@ When Mint publishes a newer muffin or cinnamon, `apt upgrade` replaces the
 patched ones by itself. The plain .deb files are also on the
 [releases page](https://github.com/SeniorMatt/cinnamon-screencast/releases).
 
+## Compatibility: force MemFd for screen sharing
+
+With a Muffin build including this patch, DMA-BUF and MemFd are both
+available by default. If an app opens a stream but sends black video or
+never produces an encoded frame, try
+setting `MUFFIN_SCREEN_CAST_FORCE_MEMFD=1` in the Cinnamon session's
+environment (for example in `/etc/environment` on Mint with LightDM), then
+log out and back in. Set it before Cinnamon starts, not just in the meeting
+app. Remove the setting and log in again to restore normal negotiation.
+
+This only affects screen-capture streams; desktop rendering and hardware
+video decoding are unchanged. MemFd may incur more CPU or memory traffic.
+
 ## Check
 
 ```
